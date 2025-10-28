@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}About AgroLink{% endblock title %}
+
+{% block content %}
+<section class="min-h-screen bg-gradient-to-br from-green-100 via-green-200 to-green-300 py-20 px-6">
+  <!-- Header -->
+  <div class="max-w-4xl mx-auto text-center mb-16">
+    <h1 class="text-5xl md:text-6xl font-extrabold text-green-900 drop-shadow-md">
+      About AgroLink
+    </h1>
+    <p class="mt-6 text-lg md:text-xl text-green-800 leading-relaxed max-w-3xl mx-auto">
+      We connect farmers, distributors, <br> and markets through technology and trust. <br>
+      Building a sustainable future together.
+    </p>
+  </div>
+
+  <!-- Info Section -->
+  <div class="max-w-5xl mx-auto bg-green-50/80 backdrop-blur-sm border border-green-300 rounded-2xl shadow-lg p-10 md:p-12">
+    <p class="text-green-900 leading-relaxed mb-6">
+      <strong class="text-green-700">AgroLink</strong> is a digital platform developed by <br>
+      Computer Science students at <strong class="text-green-800">Greenfield University</strong>. <br>
+      Our mission is to simplify agricultural logistics, pricing, and transactions <br>
+      while promoting transparency and sustainability.
+    </p>
+    <p class="text-green-900 leading-relaxed">
+      Like a perfectly grown coffee, our platform blends tradition and innovation. <br>
+      We provide <span class="font-semibold text-green-700">real-time coordination</span>, <br>
+      <span class="font-semibold text-green-700">secure transactions</span>, and <span class="font-semibold text-green-700">data-driven insights</span>. <br>
+      Helping nature thrive alongside technology.
+    </p>
+  </div>
+
+  <!-- Team Section -->
+  <div class="max-w-5xl mx-auto mt-20">
+    <h2 class="text-3xl md:text-4xl font-semibold text-green-900 text-center mb-12">Our Team</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Card Example -->
+      <div class="bg-green-100 border border-green-300 shadow-md hover:shadow-lg transition-all duration-300 p-6 rounded-lg text-center">
+        <h3 class="text-lg font-bold text-green-900">Leul Tadesse</h3>
+        <p class="text-green-800 text-sm mt-1">Logistics & Warehouse<br>Module</p>
+      </div>
+
+      <div class="bg-green-100 border border-green-300 shadow-md hover:shadow-lg transition-all duration-300 p-6 rounded-lg text-center">
+        <h3 class="text-lg font-bold text-green-900">Hanna Mekonnen</h3>
+        <p class="text-green-800 text-sm mt-1">Dealer & Vendor<br>Relations</p>
+      </div>
+
+      <div class="bg-green-100 border border-green-300 shadow-md hover:shadow-lg transition-all duration-300 p-6 rounded-lg text-center">
+        <h3 class="text-lg font-bold text-green-900">Samuel Fikre</h3>
+        <p class="text-green-800 text-sm mt-1">Admin & Security<br>Module</p>
+      </div>
+
+      <div class="bg-green-100 border border-green-300 shadow-md hover:shadow-lg transition-all duration-300 p-6 rounded-lg text-center">
+        <h3 class="text-lg font-bold text-green-900">Ruth Alemu</h3>
+        <p class="text-green-800 text-sm mt-1">Customer & Analytics<br>Module</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proposal Button -->
+  <div class="text-center mt-16">
+    <a href="{% url 'project_proposal' %}"
+       class="inline-block bg-gradient-to-r from-green-700 to-green-500 text-white font-semibold px-10 py-4 rounded-lg shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
+      View Project Proposal
+    </a>
+  </div>
+
+  <!-- Footer Note -->
+  <div class="max-w-3xl mx-auto text-center mt-20 text-green-900 text-lg leading-relaxed">
+    <p>
+      Rooted in purpose. <br>
+      Powered by people. <br>
+      Grown with passion. <br>
+      <span class="font-semibold text-green-700">– The AgroLink Team</span>
+    </p>
+  </div>
+</section>
+{% endblock content %}

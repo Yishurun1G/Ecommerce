@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}CoffeeLink Login{% endblock title %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 480px;">
+    <div class="card shadow-lg border-0" 
+         style="background-color: #fffaf2; border-radius: 15px;">
+        <div class="card-body p-4">
+            <h3 class="card-title text-center mb-4 fw-bold" 
+                style="color: #4b2e05;">
+                Welcome Back to CoffeeLink
+            </h3>
+            <p class="text-center text-muted mb-4" 
+               style="font-size: 0.95rem;">
+               Sign in to continue managing your coffee network.
+            </p>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <div class="text-end mt-2">
+                    <a href="{% url 'forgot_password' %}" 
+                       class="fw-semibold text-decoration-none"
+                       style="color: #7a4b29;">
+                       Forgot your password?
+                    </a>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" 
+                            class="btn fw-bold text-white py-2"
+                            style="background-color: #4b2e05; border: none; border-radius: 8px; transition: 0.3s;">
+                        ☕ Login
+                    </button>
+                </div>
+            </form>
+
+            <p class="mt-4 text-center text-muted">
+                New to CoffeeLink? 
+                <a href="{% url 'register' %}" 
+                   class="fw-bold text-decoration-none"
+                   style="color: #7a4b29;">
+                   Join the Brew
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card:hover {
+        box-shadow: 0 8px 20px rgba(122, 75, 41, 0.25);
+        transform: translateY(-3px);
+        transition: all 0.3s ease;
+    }
+
+    input, select, textarea {
+        border-radius: 8px !important;
+        border: 1px solid #cbb292 !important;
+        padding: 10px !important;
+    }
+
+    input:focus {
+        border-color: #7a4b29 !important;
+        box-shadow: 0 0 5px rgba(122, 75, 41, 0.4);
+    }
+
+    label {
+        font-weight: 500;
+        color: #4b2e05;
+    }
+</style>
+{% endblock content %}

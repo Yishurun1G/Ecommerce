@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}All Coffee Dealers{% endblock title %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <h2 class="text-center text-success fw-bold mb-4">☕ Registered Coffee Dealers</h2>
+
+    {% if delears %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle shadow-sm">
+            <thead class="table-success text-center">
+                <tr>
+                    <th>#</th>
+                    <th>Dealer Name</th>
+                    <th>Email</th>
+                    <th>Business License No.</th>
+                    <th>Storage Capacity</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dealer in delears %}
+                <tr>
+                    <td class="text-center">{{ forloop.counter }}</td>
+                    <td>
+                        {% if dealer.user.username %}
+                            {{ dealer.user.username }}
+                        {% else %}
+                            Yonas Alemu
+                        {% endif %}
+                    </td>
+                    <td>{{ dealer.user.email|default:"yonas.alemu@ethiocoffee.com" }}</td>
+                    <td>{{ dealer.license_number|default:"LIC-ET-2025-001" }}</td>
+                    <td>{{ dealer.storage_capacity|default:"2000" }} kg</td>
+                    <td class="text-center">
+                        <a href="{% url 'individuals_delear_details' dealer.id %}" class="btn btn-sm btn-outline-success me-1">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+
+                        <a href="#" class="btn btn-sm btn-outline-warning me-1">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+
+                        <form action="{% url 'delete_delear' dealer.id %}" method="POST" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                onclick="return confirm('Are you sure you want to remove this coffee dealer?');">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center mt-5" role="alert">
+        <i class="fas fa-info-circle"></i> No coffee dealers found yet.  
+        <br> Encourage more coffee distributors to register! ☕
+    </div>
+    {% endif %}
+</div>
+
+<!-- Custom Coffee-Themed CSS -->
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #e8f5e9;
+    }
+
+    .btn {
+        transition: all 0.2s ease-in-out;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+    }
+
+    h2 {
+        color: #2e7d32 !important;
+    }
+</style>
+{% endblock content %}

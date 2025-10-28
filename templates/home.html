@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Welcome to CoffeeLink</h1>
+        <p class="lead">Connecting Coffee Farmers, Roasters, and Coffee Lovers Seamlessly.</p>
+        
+        {% if request.user.is_authenticated %}
+            <p class="text-success">Hello, {{ request.user.username }}! Explore your portal.</p>
+        {% else %}
+        <div class="mt-4">
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg me-2">Join CoffeeLink</a>
+            <a href="{% url 'login' %}" class="btn btn-outline-secondary btn-lg">Login</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <hr>
+
+    <div class="row text-center">
+        <div class="col-md-4">
+            <img src="{% static 'default_images/dealer_image.png' %}" alt="Coffee Farmer" style="width: 250px; height: 200px; border-radius: 10px;">
+            <h4 class="mt-3">For Coffee Farmers</h4>
+            <p>Sell your coffee beans directly through verified roasters with transparency and efficiency.</p>
+        </div>
+        <div class="col-md-4">
+            <img src="{% static 'default_images/mill_manager.jpeg' %}" alt="Roaster" style="width: 250px; height: 200px; border-radius: 10px;">
+            <h4 class="mt-3">For Roasters</h4>
+            <p>Access high-quality coffee bean posts, compare prices, manage inventory, and track sales seamlessly.</p>
+        </div>
+        <div class="col-md-4">
+            <img src="{% static 'default_images/customer.png' %}" alt="Coffee Lover" style="width: 250px; height: 200px; border-radius: 10px;">
+            <h4 class="mt-3">For Coffee Lovers</h4>
+            <p>Browse verified coffee bean posts, compare prices, and buy directly from trusted roasters.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

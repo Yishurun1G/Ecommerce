@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Confirm OTP{% endblock title %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4 text-center" style="max-width: 400px; width: 100%;">
+        <div class="card-body">
+            <!-- Page Title -->
+            <h2 class="text-success mb-3">
+                <i class="fas fa-shield-alt"></i> Confirm Your Code
+            </h2>
+            <p class="text-muted">
+                We have sent a <strong>6-digit verification code</strong> to your email: 
+                <strong class="text-dark">{{ email }}</strong>
+            </p>
+
+            <!-- Display Form Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- OTP Verification Form -->
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="otp" class="form-label fw-bold">Enter Your 6-digit Code</label>
+                    <input type="text" name="otp" id="otp" class="form-control text-center fw-bold" 
+                           placeholder="XXXXXX" required pattern="\d{6}" maxlength="6">
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">
+                    <i class="fas fa-check-circle"></i> Confirm Code
+                </button>
+            </form>
+
+            <!-- Resend OTP & Back to Login -->
+            <div class="text-center mt-3">
+                <p>Didn't get the code? 
+                    <a href="{% url 'forgot_password' %}" class="text-warning fw-bold">Send Again</a>
+                </p>
+                <p><a href="{% url 'login' %}" class="text-primary fw-bold">Return to Login</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

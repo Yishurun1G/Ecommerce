@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5 p-4 rounded shadow-sm" style="background-color: #faf6f2;">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-success">☕ Update Coffee Admin Profile</h2>
+        <p class="text-muted">Keep your barista profile fresh and up to date!</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="p-3 border rounded bg-white shadow-sm">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-success px-4 py-2 fw-semibold">
+                <i class="fas fa-save"></i> Update Profile
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Coffee-Inspired Styling -->
+<style>
+    body {
+        background-color: #fdfaf7;
+    }
+
+    h2 {
+        color: #4b3d2f;
+    }
+
+    .btn-success {
+        background-color: #6f4e37;
+        border: none;
+    }
+
+    .btn-success:hover {
+        background-color: #5a3f2e;
+        transform: scale(1.05);
+        transition: 0.3s;
+    }
+
+    form {
+        max-width: 600px;
+        margin: auto;
+    }
+</style>
+{% endblock %}
